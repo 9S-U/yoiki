@@ -1,416 +1,425 @@
 <!DOCTYPE html>
+
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="宵記">
   <title>宵記 - 夕暮れの記録</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='url(%23g)'></circle><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23FF8C42'/><stop offset='100%25' stop-color='%234A90D9'/></linearGradient></defs></svg>">
+  <!-- Favicon & Apple Touch Icon -->
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    
-    html {
-      background: #1a1a2e !important;
-    }
-    
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: linear-gradient(180deg, #1a1a2e 0%, #2d2d44 50%, #4a3f55 100%) !important;
-      background-attachment: fixed !important;
-      font-family: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
-      color: #e0e0e0;
-      padding: 16px;
-      padding-bottom: 100px;
-    }
 
-    .header {
-      text-align: center;
-      margin-bottom: 16px;
-      padding-top: 8px;
-    }
+```
+html {
+  background: #1a1a2e !important;
+}
 
-    .logo-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #1a1a2e 0%, #2d2d44 50%, #4a3f55 100%) !important;
+  background-attachment: fixed !important;
+  font-family: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  color: #e0e0e0;
+  padding: 16px;
+  padding-bottom: 100px;
+}
 
-    .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #FF8C42 0%, #4A90D9 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 20px rgba(255, 140, 66, 0.4);
-      font-size: 26px;
-      color: white;
-    }
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+  padding-top: 8px;
+}
 
-    .title {
-      font-size: 32px;
-      font-weight: 600;
-      background: linear-gradient(90deg, #FF8C42, #FFB88C);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: 4px;
-    }
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
 
-    .week-nav {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 10px;
-    }
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF8C42 0%, #4A90D9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(255, 140, 66, 0.4);
+  font-size: 26px;
+  color: white;
+}
 
-    .nav-btn {
-      background: rgba(255,255,255,0.1);
-      border: none;
-      color: #b0b0b0;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #FF8C42, #FFB88C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 4px;
+}
 
-    .nav-btn:hover, .nav-btn:active {
-      background: rgba(255,255,255,0.2);
-      color: #FF8C42;
-    }
+.week-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 10px;
+}
 
-    .week-label {
-      font-size: 16px;
-      color: #c0c0c0;
-      letter-spacing: 2px;
-    }
+.nav-btn {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #b0b0b0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
 
-    .usage-summary {
-      text-align: center;
-      margin-bottom: 18px;
-      font-size: 14px;
-      color: #FF8C42;
-      letter-spacing: 1px;
-      font-weight: 500;
-    }
+.nav-btn:hover, .nav-btn:active {
+  background: rgba(255,255,255,0.2);
+  color: #FF8C42;
+}
 
-    .journal-container {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
+.week-label {
+  font-size: 16px;
+  color: #c0c0c0;
+  letter-spacing: 2px;
+}
 
-    .journal-card {
-      display: flex;
-      align-items: center;
-      padding: 14px 16px;
-      border-radius: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      min-height: 58px;
-      background: rgba(255,255,255,0.04);
-      border-left: 4px solid rgba(255,255,255,0.1);
-    }
+.usage-summary {
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: #FF8C42;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
 
-    .journal-card:hover, .journal-card:active {
-      background: rgba(255,255,255,0.08);
-    }
+.journal-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
 
-    .journal-card.today {
-      border-left-color: #FF8C42;
-      background: rgba(255, 140, 66, 0.08);
-    }
+.journal-card {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 58px;
+  background: rgba(255,255,255,0.04);
+  border-left: 4px solid rgba(255,255,255,0.1);
+}
 
-    .journal-card.selected {
-      border-left-color: #4A90D9;
-      background: rgba(74, 144, 217, 0.1);
-    }
+.journal-card:hover, .journal-card:active {
+  background: rgba(255,255,255,0.08);
+}
 
-    .date-column {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 40px;
-      margin-right: 16px;
-      flex-shrink: 0;
-    }
+.journal-card.today {
+  border-left-color: #FF8C42;
+  background: rgba(255, 140, 66, 0.08);
+}
 
-    .day-name {
-      font-size: 12px;
-      color: #808080;
-      margin-bottom: 2px;
-    }
+.journal-card.selected {
+  border-left-color: #4A90D9;
+  background: rgba(74, 144, 217, 0.1);
+}
 
-    .day-name.today { color: #FF8C42; font-weight: 600; }
+.date-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 40px;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
 
-    .day-date {
-      font-size: 20px;
-      font-weight: 600;
-      color: #e0e0e0;
-    }
+.day-name {
+  font-size: 12px;
+  color: #808080;
+  margin-bottom: 2px;
+}
 
-    .day-date.today { color: #FF8C42; }
+.day-name.today { color: #FF8C42; font-weight: 600; }
 
-    .content-column {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+.day-date {
+  font-size: 20px;
+  font-weight: 600;
+  color: #e0e0e0;
+}
 
-    .top-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+.day-date.today { color: #FF8C42; }
 
-    .weather-small {
-      font-size: 18px;
-      flex-shrink: 0;
-    }
+.content-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
-    .companion-display {
-      display: flex;
-      gap: 3px;
-      flex-wrap: wrap;
-      flex: 1;
-    }
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 
-    .companion-emoji {
-      font-size: 14px;
-      transition: all 0.2s ease;
-    }
+.weather-small {
+  font-size: 18px;
+  flex-shrink: 0;
+}
 
-    .companion-emoji.inactive {
-      opacity: 0.18;
-      filter: grayscale(100%);
-    }
+.companion-display {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  flex: 1;
+}
 
-    .usage-small {
-      font-size: 13px;
-      color: #FF8C42;
-      flex-shrink: 0;
-      margin-left: auto;
-      font-weight: 500;
-    }
+.companion-emoji {
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
 
-    .usage-change {
-      font-size: 11px;
-      color: #a0a0a0;
-      margin-left: 4px;
-    }
+.companion-emoji.inactive {
+  opacity: 0.18;
+  filter: grayscale(100%);
+}
 
-    .memo-line {
-      font-size: 14px;
-      color: #b0b0b0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+.usage-small {
+  font-size: 13px;
+  color: #FF8C42;
+  flex-shrink: 0;
+  margin-left: auto;
+  font-weight: 500;
+}
 
-    .expand-arrow {
-      color: #606060;
-      font-size: 11px;
-      margin-left: 12px;
-      flex-shrink: 0;
-    }
+.usage-change {
+  font-size: 11px;
+  color: #a0a0a0;
+  margin-left: 4px;
+}
 
-    .editor {
-      background: rgba(30, 30, 50, 0.95);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 20px;
-      border: 1px solid rgba(255,140,66,0.25);
-      display: none;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    }
+.memo-line {
+  font-size: 14px;
+  color: #b0b0b0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-    .editor.visible {
-      display: block;
-    }
+.expand-arrow {
+  color: #606060;
+  font-size: 11px;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
 
-    .editor-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
+.editor {
+  background: rgba(30, 30, 50, 0.95);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255,140,66,0.25);
+  display: none;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
 
-    .editor-title {
-      font-size: 18px;
-      color: #FF8C42;
-      font-weight: 600;
-    }
+.editor.visible {
+  display: block;
+}
 
-    .close-btn {
-      background: transparent;
-      border: none;
-      color: #808080;
-      font-size: 26px;
-      cursor: pointer;
-      padding: 0 6px;
-      line-height: 1;
-    }
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
 
-    .editor-section {
-      margin-bottom: 18px;
-    }
+.editor-title {
+  font-size: 18px;
+  color: #FF8C42;
+  font-weight: 600;
+}
 
-    .editor-label {
-      display: block;
-      font-size: 13px;
-      color: #909090;
-      margin-bottom: 10px;
-    }
+.close-btn {
+  background: transparent;
+  border: none;
+  color: #808080;
+  font-size: 26px;
+  cursor: pointer;
+  padding: 0 6px;
+  line-height: 1;
+}
 
-    .color-picker {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+.editor-section {
+  margin-bottom: 18px;
+}
 
-    .color-option {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: 2px solid transparent;
-    }
+.editor-label {
+  display: block;
+  font-size: 13px;
+  color: #909090;
+  margin-bottom: 10px;
+}
 
-    .color-option.selected {
-      border: 3px solid white;
-      transform: scale(1.15);
-      box-shadow: 0 2px 12px rgba(255,255,255,0.3);
-    }
+.color-picker {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
 
-    .color-option.clear {
-      background: transparent;
-      border: 2px dashed rgba(255,255,255,0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      color: rgba(255,255,255,0.5);
-    }
+.color-option {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
 
-    .weather-picker {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+.color-option.selected {
+  border: 3px solid white;
+  transform: scale(1.15);
+  box-shadow: 0 2px 12px rgba(255,255,255,0.3);
+}
 
-    .weather-option {
-      font-size: 24px;
-      padding: 10px 12px;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: rgba(255,255,255,0.06);
-    }
+.color-option.clear {
+  background: transparent;
+  border: 2px dashed rgba(255,255,255,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+}
 
-    .weather-option.selected {
-      background: rgba(255,140,66,0.35);
-      box-shadow: 0 2px 12px rgba(255,140,66,0.3);
-    }
+.weather-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
-    .usage-input-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+.weather-option {
+  font-size: 24px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: rgba(255,255,255,0.06);
+}
 
-    .usage-input {
-      width: 90px;
-      padding: 12px 14px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,140,66,0.35);
-      border-radius: 12px;
-      color: #FF8C42;
-      font-size: 18px;
-      font-weight: 600;
-      text-align: center;
-    }
+.weather-option.selected {
+  background: rgba(255,140,66,0.35);
+  box-shadow: 0 2px 12px rgba(255,140,66,0.3);
+}
 
-    .usage-input:focus {
-      outline: none;
-      border-color: #FF8C42;
-      box-shadow: 0 0 12px rgba(255,140,66,0.3);
-    }
+.usage-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
-    .usage-input-label {
-      color: #808080;
-      font-size: 15px;
-    }
+.usage-input {
+  width: 90px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,140,66,0.35);
+  border-radius: 12px;
+  color: #FF8C42;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
 
-    .companion-toggle-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+.usage-input:focus {
+  outline: none;
+  border-color: #FF8C42;
+  box-shadow: 0 0 12px rgba(255,140,66,0.3);
+}
 
-    .companion-toggle {
-      font-size: 26px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: 2px solid transparent;
-      background: rgba(255,255,255,0.04);
-      opacity: 0.28;
-      filter: grayscale(100%);
-    }
+.usage-input-label {
+  color: #808080;
+  font-size: 15px;
+}
 
-    .companion-toggle.active {
-      opacity: 1;
-      filter: none;
-      background: rgba(255,140,66,0.25);
-      border-color: rgba(255,140,66,0.5);
-    }
+.companion-toggle-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 
-    .text-area {
-      width: 100%;
-      padding: 12px 14px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      color: #e0e0e0;
-      font-size: 15px;
-      resize: none;
-      height: 80px;
-      font-family: inherit;
-      line-height: 1.6;
-    }
+.companion-toggle {
+  font-size: 26px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  background: rgba(255,255,255,0.04);
+  opacity: 0.28;
+  filter: grayscale(100%);
+}
 
-    .text-area:focus {
-      outline: none;
-      border-color: rgba(255,140,66,0.5);
-    }
+.companion-toggle.active {
+  opacity: 1;
+  filter: none;
+  background: rgba(255,140,66,0.25);
+  border-color: rgba(255,140,66,0.5);
+}
 
-    .text-area::placeholder {
-      color: #606060;
-    }
+.text-area {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  color: #e0e0e0;
+  font-size: 15px;
+  resize: none;
+  height: 80px;
+  font-family: inherit;
+  line-height: 1.6;
+}
 
-    .footer {
-      text-align: center;
-      padding-top: 16px;
-    }
+.text-area:focus {
+  outline: none;
+  border-color: rgba(255,140,66,0.5);
+}
 
-    .footer-text {
-      font-size: 12px;
-      color: #505050;
-      letter-spacing: 3px;
-    }
+.text-area::placeholder {
+  color: #606060;
+}
+
+.footer {
+  text-align: center;
+  padding-top: 16px;
+}
+
+.footer-text {
+  font-size: 12px;
+  color: #505050;
+  letter-spacing: 3px;
+}
+```
+
   </style>
 </head>
 <body>
@@ -437,33 +446,36 @@
       <button class="close-btn" onclick="closeEditor()">×</button>
     </div>
 
-    <div class="editor-section">
-      <label class="editor-label">気分の色</label>
-      <div class="color-picker" id="colorPicker"></div>
-    </div>
+```
+<div class="editor-section">
+  <label class="editor-label">気分の色</label>
+  <div class="color-picker" id="colorPicker"></div>
+</div>
 
-    <div class="editor-section">
-      <label class="editor-label">心の天気</label>
-      <div class="weather-picker" id="weatherPicker"></div>
-    </div>
+<div class="editor-section">
+  <label class="editor-label">心の天気</label>
+  <div class="weather-picker" id="weatherPicker"></div>
+</div>
 
-    <div class="editor-section">
-      <label class="editor-label">週制限の残り</label>
-      <div class="usage-input-row">
-        <input type="number" class="usage-input" id="usageInput" min="0" max="100" placeholder="残り%">
-        <span class="usage-input-label">%</span>
-      </div>
-    </div>
+<div class="editor-section">
+  <label class="editor-label">使用済み</label>
+  <div class="usage-input-row">
+    <input type="number" class="usage-input" id="usageInput" min="0" max="100" placeholder="〇%">
+    <span class="usage-input-label">% 使用</span>
+  </div>
+</div>
 
-    <div class="editor-section">
-      <label class="editor-label">話した人</label>
-      <div class="companion-toggle-row" id="companionPicker"></div>
-    </div>
+<div class="editor-section">
+  <label class="editor-label">話した人</label>
+  <div class="companion-toggle-row" id="companionPicker"></div>
+</div>
 
-    <div class="editor-section">
-      <label class="editor-label">一言メモ</label>
-      <textarea class="text-area" id="memoInput" placeholder="今日のひとこと..." maxlength="100"></textarea>
-    </div>
+<div class="editor-section">
+  <label class="editor-label">一言メモ</label>
+  <textarea class="text-area" id="memoInput" placeholder="今日のひとこと..." maxlength="100"></textarea>
+</div>
+```
+
   </div>
 
   <div class="footer">
@@ -566,13 +578,15 @@
       document.getElementById('weekLabel').textContent = 
         `${formatDate(weekDates[0])} 〜 ${formatDate(weekDates[6])}`;
 
+      // 使用済み％で計算
       const todayEntry = entries[todayKey] || {};
-      const currentPercent = todayEntry.usagePercent ?? 100;
+      const usedPercent = todayEntry.usagePercent ?? 0;
+      const remainingPercent = 100 - usedPercent;
       const todayIndex = weekDates.findIndex(d => formatDateKey(d) === todayKey);
       const daysLeft = todayIndex >= 0 ? 7 - todayIndex : 7;
-      const perDayPercent = daysLeft > 0 ? (currentPercent / daysLeft).toFixed(1) : 0;
+      const perDayPercent = daysLeft > 0 ? (remainingPercent / daysLeft).toFixed(1) : 0;
       document.getElementById('usageSummary').textContent = 
-        `残り ${currentPercent}%《${perDayPercent}%/日》`;
+        `${usedPercent}% 使用済み《残り ${perDayPercent}%/日》`;
 
       const container = document.getElementById('journalContainer');
       container.innerHTML = '';
@@ -585,10 +599,13 @@
         const bgColor = entry.moodColor || null;
         const companions = entry.companions || [];
 
+        // 使用量の変化を計算（前日との差分）
         const prevDateKey = index > 0 ? formatDateKey(weekDates[index - 1]) : null;
         const prevUsage = prevDateKey && entries[prevDateKey]?.usagePercent;
         const currentUsage = entry.usagePercent;
-        const usageChange = prevUsage && currentUsage ? prevUsage - currentUsage : null;
+        const usageChange = (prevUsage !== undefined && currentUsage !== undefined) 
+          ? currentUsage - prevUsage 
+          : null;
 
         const card = document.createElement('div');
         card.className = `journal-card${isToday ? ' today' : ''}${isSelected ? ' selected' : ''}`;
@@ -616,7 +633,7 @@
               ${entry.usagePercent !== undefined ? `
                 <span class="usage-small">
                   ${entry.usagePercent}%
-                  ${usageChange !== null ? `<span class="usage-change">(-${usageChange})</span>` : ''}
+                  ${usageChange !== null && usageChange > 0 ? `<span class="usage-change">(+${usageChange})</span>` : ''}
                 </span>
               ` : ''}
             </div>
@@ -677,5 +694,6 @@
     loadData();
     render();
   </script>
+
 </body>
 </html>
