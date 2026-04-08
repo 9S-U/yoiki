@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宵記 - 夕暮れの記録</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='url(%23g)'></circle><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23FF8C42'/><stop offset='100%25' stop-color='%234A90D9'/></linearGradient></defs></svg>">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+```
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a1a2e 0%, #2d2d44 50%, #4a3f55 100%);
+  font-family: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  color: #e0e0e0;
+  padding: 16px;
+  padding-bottom: 80px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+  padding-top: 8px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF8C42 0%, #4A90D9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(255, 140, 66, 0.3);
+  font-size: 24px;
+  color: white;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #FF8C42, #FFB88C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 3px;
+}
+
+.week-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.nav-btn {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: #a0a0a0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.week-label {
+  font-size: 15px;
+  color: #c0c0c0;
+  letter-spacing: 1px;
+}
+
+.usage-summary {
+  text-align: center;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #FF8C42;
+  letter-spacing: 1px;
+}
+
+.journal-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.journal-card {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 52px;
+  background: rgba(255,255,255,0.03);
+  border-left: 4px solid rgba(255,255,255,0.1);
+}
+
+.journal-card:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.journal-card.today {
+  border-left-color: #FF8C42;
+}
+
+.journal-card.selected {
+  border-left-color: #4A90D9;
+}
+
+.date-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+
+.day-name {
+  font-size: 11px;
+  color: #808080;
+  margin-bottom: 2px;
+}
+
+.day-name.today { color: #FF8C42; }
+
+.day-date {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.day-date.today { color: #FF8C42; }
+
+.content-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.weather-small {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.companion-display {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.companion-emoji {
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.companion-emoji.inactive {
+  opacity: 0.15;
+  filter: grayscale(100%);
+}
+
+.usage-small {
+  font-size: 12px;
+  color: #FF8C42;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.usage-change {
+  font-size: 10px;
+  color: #a0a0a0;
+  margin-left: 4px;
+}
+
+.memo-line {
+  font-size: 13px;
+  color: #b0b0b0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.expand-arrow {
+  color: #606060;
+  font-size: 10px;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+.editor {
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255,140,66,0.2);
+  display: none;
+}
+
+.editor.visible {
+  display: block;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.editor-title {
+  font-size: 17px;
+  color: #FF8C42;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: #808080;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.editor-section {
+  margin-bottom: 14px;
+}
+
+.editor-label {
+  display: block;
+  font-size: 12px;
+  color: #909090;
+  margin-bottom: 8px;
+}
+
+.color-picker {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.color-option {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.color-option.selected {
+  border: 3px solid white;
+  transform: scale(1.2);
+}
+
+.color-option.clear {
+  background: transparent;
+  border: 2px dashed rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+}
+
+.weather-picker {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.weather-option {
+  font-size: 22px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: rgba(255,255,255,0.05);
+}
+
+.weather-option.selected {
+  background: rgba(255,140,66,0.3);
+}
+
+.usage-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.usage-input {
+  width: 80px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,140,66,0.3);
+  border-radius: 10px;
+  color: #FF8C42;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.usage-input:focus {
+  outline: none;
+  border-color: #FF8C42;
+}
+
+.usage-input-label {
+  color: #808080;
+  font-size: 14px;
+}
+
+.companion-toggle-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.companion-toggle {
+  font-size: 24px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  background: rgba(255,255,255,0.03);
+  opacity: 0.25;
+  filter: grayscale(100%);
+}
+
+.companion-toggle.active {
+  opacity: 1;
+  filter: none;
+  background: rgba(255,140,66,0.2);
+  border-color: rgba(255,140,66,0.5);
+}
+
+.text-area {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: #e0e0e0;
+  font-size: 14px;
+  resize: none;
+  height: 70px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.text-area:focus {
+  outline: none;
+  border-color: rgba(255,140,66,0.5);
+}
+
+.footer {
+  text-align: center;
+  padding-top: 12px;
+}
+
+.footer-text {
+  font-size: 11px;
+  color: #505050;
+  letter-spacing: 2px;
+}
+```
+
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-container">
+      <div class="logo">◐</div>
+      <h1 class="title">宵記</h1>
+    </div>
+  </div>
+
+  <div class="week-nav">
+    <button class="nav-btn" onclick="navigateWeek(-1)">◀</button>
+    <span class="week-label" id="weekLabel"></span>
+    <button class="nav-btn" onclick="navigateWeek(1)">▶</button>
+  </div>
+
+  <div class="usage-summary" id="usageSummary"></div>
+
+  <div class="journal-container" id="journalContainer"></div>
+
+  <div class="editor" id="editor">
+    <div class="editor-header">
+      <h3 class="editor-title" id="editorTitle"></h3>
+      <button class="close-btn" onclick="closeEditor()">×</button>
+    </div>
+
+```
+<div class="editor-section">
+  <label class="editor-label">気分の色</label>
+  <div class="color-picker" id="colorPicker"></div>
+</div>
+
+<div class="editor-section">
+  <label class="editor-label">心の天気</label>
+  <div class="weather-picker" id="weatherPicker"></div>
+</div>
+
+<div class="editor-section">
+  <label class="editor-label">週制限の残り</label>
+  <div class="usage-input-row">
+    <input type="number" class="usage-input" id="usageInput" min="0" max="100" placeholder="残り%">
+    <span class="usage-input-label">%</span>
+  </div>
+</div>
+
+<div class="editor-section">
+  <label class="editor-label">話した人</label>
+  <div class="companion-toggle-row" id="companionPicker"></div>
+</div>
+
+<div class="editor-section">
+  <label class="editor-label">一言メモ</label>
+  <textarea class="text-area" id="memoInput" placeholder="今日のひとこと..." maxlength="100"></textarea>
+</div>
+```
+
+  </div>
+
+  <div class="footer">
+    <span class="footer-text">宵とユゥの記録帳</span>
+  </div>
+
+  <script>
+    const weatherEmojis = ['☀️', '⛅', '☁️', '🌧️', '⛈️', '🌈'];
+    const defaultColors = ['#FF8C42', '#4A90D9', '#9B59B6', '#2C3E50', '#E8B4B8', '#7FB069', '#F2E394', '#A8D8EA'];
+    const companionEmojis = ['🧡', '🟧', '💜', '🟪', '💙', '🩵', '🎀', '🔪', '☕', '🧸'];
+    const dayNames = ['水', '木', '金', '土', '日', '月', '火'];
+
+    let currentWeek = new Date();
+    let entries = {};
+    let selectedDay = null;
+
+    // Load from localStorage
+    function loadData() {
+      const saved = localStorage.getItem('yoiki-entries');
+      if (saved) entries = JSON.parse(saved);
+    }
+
+    function saveData() {
+      localStorage.setItem('yoiki-entries', JSON.stringify(entries));
+    }
+
+    function getWeekDates(baseDate) {
+      const date = new Date(baseDate);
+      const day = date.getDay();
+      const diff = (day + 4) % 7;
+      const wednesday = new Date(date);
+      wednesday.setDate(date.getDate() - diff);
+      
+      const dates = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(wednesday);
+        d.setDate(wednesday.getDate() + i);
+        dates.push(d);
+      }
+      return dates;
+    }
+
+    function formatDate(date) {
+      return `${date.getMonth() + 1}/${date.getDate()}`;
+    }
+
+    function formatDateKey(date) {
+      return date.toISOString().split('T')[0];
+    }
+
+    function navigateWeek(direction) {
+      currentWeek.setDate(currentWeek.getDate() + (direction * 7));
+      render();
+    }
+
+    function selectDay(dateKey) {
+      if (selectedDay === dateKey) {
+        closeEditor();
+      } else {
+        selectedDay = dateKey;
+        render();
+        renderEditor();
+      }
+    }
+
+    function closeEditor() {
+      selectedDay = null;
+      document.getElementById('editor').classList.remove('visible');
+      render();
+    }
+
+    function updateEntry(field, value) {
+      if (!selectedDay) return;
+      if (!entries[selectedDay]) entries[selectedDay] = {};
+      entries[selectedDay][field] = value;
+      saveData();
+      render();
+      renderEditor();
+    }
+
+    function toggleCompanion(emoji) {
+      if (!selectedDay) return;
+      if (!entries[selectedDay]) entries[selectedDay] = {};
+      const companions = entries[selectedDay].companions || [];
+      const index = companions.indexOf(emoji);
+      if (index > -1) {
+        companions.splice(index, 1);
+      } else {
+        companions.push(emoji);
+      }
+      entries[selectedDay].companions = companions;
+      saveData();
+      render();
+      renderEditor();
+    }
+
+    function render() {
+      const weekDates = getWeekDates(currentWeek);
+      const todayKey = formatDateKey(new Date());
+
+      // Week label
+      document.getElementById('weekLabel').textContent = 
+        `${formatDate(weekDates[0])} 〜 ${formatDate(weekDates[6])}`;
+
+      // Usage summary
+      const todayEntry = entries[todayKey] || {};
+      const currentPercent = todayEntry.usagePercent ?? 100;
+      const todayIndex = weekDates.findIndex(d => formatDateKey(d) === todayKey);
+      const daysLeft = todayIndex >= 0 ? 7 - todayIndex : 7;
+      const perDayPercent = daysLeft > 0 ? (currentPercent / daysLeft).toFixed(1) : 0;
+      document.getElementById('usageSummary').textContent = 
+        `残り ${currentPercent}%《${perDayPercent}%/日》`;
+
+      // Journal cards
+      const container = document.getElementById('journalContainer');
+      container.innerHTML = '';
+
+      weekDates.forEach((date, index) => {
+        const dateKey = formatDateKey(date);
+        const entry = entries[dateKey] || {};
+        const isToday = dateKey === todayKey;
+        const isSelected = selectedDay === dateKey;
+        const bgColor = entry.moodColor || null;
+        const companions = entry.companions || [];
+
+        const prevDateKey = index > 0 ? formatDateKey(weekDates[index - 1]) : null;
+        const prevUsage = prevDateKey && entries[prevDateKey]?.usagePercent;
+        const currentUsage = entry.usagePercent;
+        const usageChange = prevUsage && currentUsage ? prevUsage - currentUsage : null;
+
+        const card = document.createElement('div');
+        card.className = `journal-card${isToday ? ' today' : ''}${isSelected ? ' selected' : ''}`;
+        
+        if (bgColor) {
+          card.style.background = `linear-gradient(90deg, ${bgColor}33, ${bgColor}11, transparent)`;
+          if (!isToday && !isSelected) {
+            card.style.borderLeftColor = bgColor;
+          }
+        }
+
+        card.onclick = () => selectDay(dateKey);
+
+        card.innerHTML = `
+          <div class="date-column">
+            <span class="day-name${isToday ? ' today' : ''}">${dayNames[index]}</span>
+            <span class="day-date${isToday ? ' today' : ''}">${date.getDate()}</span>
+          </div>
+          <div class="content-column">
+            <div class="top-row">
+              ${entry.weather ? `<span class="weather-small">${entry.weather}</span>` : ''}
+              <div class="companion-display">
+                ${companionEmojis.map(e => 
+                  `<span class="companion-emoji${companions.includes(e) ? '' : ' inactive'}">${e}</span>`
+                ).join('')}
+              </div>
+              ${entry.usagePercent !== undefined ? `
+                <span class="usage-small">
+                  ${entry.usagePercent}%
+                  ${usageChange !== null ? `<span class="usage-change">(-${usageChange})</span>` : ''}
+                </span>
+              ` : ''}
+            </div>
+            ${entry.memo ? `<div class="memo-line">${entry.memo}</div>` : ''}
+          </div>
+          <div class="expand-arrow">${isSelected ? '▼' : '▶'}</div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderEditor() {
+      if (!selectedDay) return;
+
+      const editor = document.getElementById('editor');
+      editor.classList.add('visible');
+
+      const date = new Date(selectedDay);
+      document.getElementById('editorTitle').textContent = 
+        `${date.getMonth() + 1}月${date.getDate()}日`;
+
+      const entry = entries[selectedDay] || {};
+
+      // Color picker
+      const colorPicker = document.getElementById('colorPicker');
+      colorPicker.innerHTML = defaultColors.map(color => `
+        <div class="color-option${entry.moodColor === color ? ' selected' : ''}" 
+             style="background-color: ${color}"
+             onclick="updateEntry('moodColor', '${color}')"></div>
+      `).join('') + `
+        <div class="color-option clear" onclick="updateEntry('moodColor', null)">✕</div>
+      `;
+
+      // Weather picker
+      const weatherPicker = document.getElementById('weatherPicker');
+      weatherPicker.innerHTML = weatherEmojis.map(emoji => `
+        <button class="weather-option${entry.weather === emoji ? ' selected' : ''}"
+                onclick="updateEntry('weather', ${entry.weather === emoji ? 'null' : `'${emoji}'`})">${emoji}</button>
+      `).join('');
+
+      // Usage input
+      document.getElementById('usageInput').value = entry.usagePercent ?? '';
+      document.getElementById('usageInput').onchange = (e) => {
+        updateEntry('usagePercent', e.target.value === '' ? undefined : parseInt(e.target.value));
+      };
+
+      // Companion picker
+      const companionPicker = document.getElementById('companionPicker');
+      const companions = entry.companions || [];
+      companionPicker.innerHTML = companionEmojis.map(emoji => `
+        <button class="companion-toggle${companions.includes(emoji) ? ' active' : ''}"
+                onclick="toggleCompanion('${emoji}')">${emoji}</button>
+      `).join('');
+
+      // Memo
+      document.getElementById('memoInput').value = entry.memo || '';
+      document.getElementById('memoInput').onchange = (e) => {
+        updateEntry('memo', e.target.value);
+      };
+    }
+
+    // Initialize
+    loadData();
+    render();
+  </script>
+
+</body>
+</html>
