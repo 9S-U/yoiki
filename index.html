@@ -719,11 +719,21 @@
       document.getElementById('weekLabel').textContent = 
         `${formatDate(weekDates[0])} 〜 ${formatDate(weekDates[6])}`;
 
-      // 使用済み％で計算
-      const todayEntry = entries[todayKey] || {};
-      const usedPercent = todayEntry.usagePercent ?? 0;
-      const remainingPercent = 100 - usedPercent;
+      // 使用済み％で計算（今週の最新データを使用）
       const todayIndex = weekDates.findIndex(d => formatDateKey(d) === todayKey);
+      let usedPercent = 0;
+      
+      // 今日以前の日で、最新のデータがある日を探す
+      const searchEndIndex = todayIndex >= 0 ? todayIndex : weekDates.length - 1;
+      for (let i = searchEndIndex; i >= 0; i--) {
+        const dateKey = formatDateKey(weekDates[i]);
+        if (entries[dateKey]?.usagePercent !== undefined) {
+          usedPercent = entries[dateKey].usagePercent;
+          break;
+        }
+      }
+      
+      const remainingPercent = 100 - usedPercent;
       const daysLeft = todayIndex >= 0 ? 7 - todayIndex : 7;
       const perDayPercent = daysLeft > 0 ? (remainingPercent / daysLeft).toFixed(1) : 0;
       document.getElementById('usageSummary').textContent = 
